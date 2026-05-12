@@ -1,0 +1,1025 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sunday Brunch — Project Plan</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;0,9..144,700;0,9..144,900;1,9..144,400&family=JetBrains+Mono:wght@400;500;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  /* ============================================
+     DUAL THEME: dark (default) + light
+     Toggle via data-theme="light" on <html>
+     ============================================ */
+
+  :root {
+    /* ---- DARK THEME (default): Prussian Blue + Butter Yellow ---- */
+
+    /* Brand colors */
+    --prussian:      #1f4072;
+    --prussian-deep: #14305a;
+    --prussian-dark: #0d2444;
+    --butter:        #fff3b4;
+    --butter-deep:   #ffe88a;
+    --paper-cream:   #fdf6df;
+
+    /* Workstream accents — orange + blue family */
+    --bread:    #c44a1a;
+    --cake:     #e89b3c;
+    --strata:   #1f4072;
+    --service:  #6b95c4;
+
+    --bread-tint:   #ffd9c4;
+    --cake-tint:    #ffe2b8;
+    --strata-tint:  #c8d6e8;
+    --service-tint: #dde8f4;
+
+    /* Semantic surface tokens */
+    --bg:             #1f4072;          /* page background */
+    --bg-gradient-a:  rgba(255,243,180,0.08);
+    --bg-gradient-b:  rgba(255,243,180,0.05);
+    --paper:          #fdf6df;          /* large card surfaces */
+    --paper-active:   #f5ecc8;          /* active workstream card */
+    --ink:            #0d2444;          /* primary type on paper */
+    --ink-soft:       #1f4072;          /* secondary type on paper */
+    --muted:          #6b7d9a;          /* tertiary type on paper */
+    --rule:           rgba(31,64,114,0.18);
+    --rule-on-dark:   rgba(255,243,180,0.15);
+
+    /* On-dark = type that sits on the page background */
+    --on-dark:        #fff3b4;
+    --on-dark-muted:  rgba(255,243,180,0.65);
+    --on-dark-meta-border: #fff3b4;
+    --header-watermark: #fff3b4;
+  }
+
+  :root[data-theme="light"] {
+    /* ---- LIGHT THEME: original beige editorial ---- */
+
+    /* Workstream accents — warm original palette */
+    --bread:    #c97b3a;   /* warm crust orange */
+    --cake:     #b5468e;   /* rich plum */
+    --strata:   #5e7a3a;   /* herb green */
+    --service:  #3c6e8a;   /* deep blue */
+
+    --bread-tint:   #f4d9bf;
+    --cake-tint:    #f1cde0;
+    --strata-tint:  #d6e2c1;
+    --service-tint: #c8dae5;
+
+    /* Surfaces */
+    --bg:             #f5ede0;          /* cream page */
+    --bg-gradient-a:  rgba(201,123,58,0.08);
+    --bg-gradient-b:  rgba(94,122,58,0.06);
+    --paper:          #faf4e8;
+    --paper-active:   #ede2cf;
+    --ink:            #1a1410;
+    --ink-soft:       #3d342a;
+    --muted:          #8a7d6b;
+    --rule:           #d4c5ab;
+    --rule-on-dark:   #d4c5ab;
+
+    /* In light mode, page bg is light — "on-dark" rules should produce dark text */
+    --on-dark:        #1a1410;
+    --on-dark-muted:  #3d342a;
+    --on-dark-meta-border: #1a1410;
+    --header-watermark: #1a1410;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html, body {
+    transition: background-color 0.4s ease, color 0.4s ease;
+  }
+
+  body {
+    background: var(--bg);
+    color: var(--on-dark);
+    font-family: 'Inter', sans-serif;
+    font-size: 15px;
+    line-height: 1.5;
+    background-image:
+      radial-gradient(at 15% 10%, var(--bg-gradient-a) 0px, transparent 50%),
+      radial-gradient(at 85% 80%, var(--bg-gradient-b) 0px, transparent 50%);
+    min-height: 100vh;
+  }
+
+  /* Smooth color transitions on theme-driven elements */
+  header, section, footer,
+  .ws-card, .gantt-wrapper, .detail-panel, .ing-group,
+  .bar, h1, h2, .deck, .eyebrow, .meta .value, .meta .label {
+    transition: background-color 0.4s ease, color 0.4s ease, border-color 0.4s ease;
+  }
+
+  /* ---------------- HEADER ---------------- */
+  header {
+    padding: 60px 48px 40px;
+    border-bottom: 1px solid var(--rule-on-dark);
+    position: relative;
+    overflow: hidden;
+  }
+  header::before {
+    content: "";
+    position: absolute;
+    top: 30px; right: 48px;
+    font-family: 'Fraunces', serif;
+    font-size: 200px;
+    font-weight: 900;
+    color: var(--header-watermark);
+    opacity: 0.04;
+    letter-spacing: -8px;
+    line-height: 1;
+  }
+  .eyebrow {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--on-dark-muted);
+    margin-bottom: 16px;
+  }
+  h1 {
+    font-family: 'Fraunces', serif;
+    font-weight: 900;
+    font-size: clamp(48px, 7vw, 88px);
+    line-height: 0.95;
+    letter-spacing: -0.03em;
+    color: var(--on-dark);
+    margin-bottom: 8px;
+  }
+  h1 em {
+    font-style: italic;
+    font-weight: 400;
+    color: var(--bread);
+  }
+  .deck {
+    font-family: 'Fraunces', serif;
+    font-size: 20px;
+    font-weight: 400;
+    color: var(--on-dark-muted);
+    max-width: 640px;
+    margin-top: 20px;
+    font-style: italic;
+  }
+
+  .meta-row {
+    display: flex;
+    gap: 48px;
+    margin-top: 32px;
+    flex-wrap: wrap;
+  }
+  .meta {
+    border-left: 2px solid var(--on-dark-meta-border);
+    padding-left: 14px;
+  }
+  .meta .label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.2em;
+    color: var(--on-dark-muted);
+    margin-bottom: 4px;
+  }
+  .meta .value {
+    font-family: 'Fraunces', serif;
+    font-size: 18px;
+    font-weight: 500;
+    color: var(--on-dark);
+  }
+
+  /* ---------------- SECTIONS ---------------- */
+  section {
+    padding: 56px 48px;
+    border-bottom: 1px solid var(--rule-on-dark);
+  }
+  .section-head {
+    display: flex;
+    align-items: baseline;
+    gap: 16px;
+    margin-bottom: 32px;
+  }
+  .section-num {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--on-dark-muted);
+    letter-spacing: 0.2em;
+  }
+  h2 {
+    font-family: 'Fraunces', serif;
+    font-weight: 700;
+    font-size: 36px;
+    letter-spacing: -0.02em;
+    color: var(--on-dark);
+  }
+  /* Italic intro text below section headings */
+  section > p {
+    color: var(--on-dark-muted) !important;
+  }
+
+  /* ---------------- WORKSTREAMS LEGEND ---------------- */
+  .workstreams {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 16px;
+    margin-bottom: 32px;
+  }
+  .ws-card {
+    padding: 20px;
+    background: var(--paper);
+    border-radius: 4px;
+    border-left: 6px solid;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+    color: var(--ink);
+  }
+  .ws-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(13,36,68,0.3);
+  }
+  .ws-card.bread    { border-color: var(--bread); }
+  .ws-card.cake     { border-color: var(--cake); }
+  .ws-card.strata   { border-color: var(--strata); }
+  .ws-card.service  { border-color: var(--service); }
+  .ws-card.active {
+    background: var(--paper-active);
+    box-shadow: 0 8px 20px rgba(13,36,68,0.3);
+  }
+
+  .ws-card .ws-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+    opacity: 0.7;
+  }
+  .ws-card .ws-name {
+    font-family: 'Fraunces', serif;
+    font-size: 22px;
+    font-weight: 700;
+    margin: 4px 0;
+    color: var(--ink);
+  }
+  .ws-card .ws-count {
+    font-size: 13px;
+    color: var(--ink-soft);
+  }
+
+  /* ---------------- GANTT ---------------- */
+  .gantt-wrapper {
+    background: var(--paper);
+    border-radius: 4px;
+    padding: 28px;
+    overflow-x: auto;
+  }
+  .gantt {
+    min-width: 900px;
+    position: relative;
+  }
+  .gantt-header {
+    display: grid;
+    grid-template-columns: 180px 1fr;
+    border-bottom: 2px solid var(--ink);
+    padding-bottom: 12px;
+    margin-bottom: 8px;
+  }
+  .gantt-header .label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .time-axis {
+    display: grid;
+    grid-template-columns: repeat(48, 1fr);   /* 48 half-hour slots: Thu 6 PM -> Sat 6 PM, sampled every hour, plus markers */
+    position: relative;
+  }
+  .day-labels {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    margin-bottom: 6px;
+  }
+  .day-label {
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    font-size: 18px;
+    color: var(--ink);
+    padding-left: 8px;
+    border-left: 1px solid var(--rule);
+  }
+  .day-label .date {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    font-style: normal;
+    color: var(--muted);
+    margin-left: 6px;
+    letter-spacing: 0.1em;
+  }
+  .hour-ticks {
+    display: grid;
+    grid-template-columns: repeat(24, 1fr); /* 24 hours sampled across 48hrs (every 2hr) */
+    border-bottom: 1px solid var(--rule);
+    padding-bottom: 4px;
+    margin-bottom: 12px;
+  }
+  .hour-tick {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 9px;
+    color: var(--muted);
+    text-align: left;
+    border-left: 1px solid var(--rule);
+    padding-left: 3px;
+    overflow: hidden;
+  }
+
+  .gantt-row {
+    display: grid;
+    grid-template-columns: 180px 1fr;
+    align-items: center;
+    min-height: 44px;
+    border-bottom: 1px dashed var(--rule);
+    transition: background 0.15s;
+  }
+  .gantt-row:hover { background: rgba(26,20,16,0.03); }
+  .gantt-row.dimmed { opacity: 0.25; }
+  .gantt-row .task-label {
+    padding-right: 16px;
+    font-size: 13px;
+    color: var(--ink);
+    font-weight: 500;
+  }
+  .gantt-row .task-label .stream-dot {
+    display: inline-block;
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    margin-right: 8px;
+    vertical-align: middle;
+  }
+  .bar-track {
+    position: relative;
+    height: 44px;
+  }
+  .bar {
+    position: absolute;
+    top: 12px;
+    height: 22px;
+    border-radius: 3px;
+    display: flex;
+    align-items: center;
+    padding: 0 8px;
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--ink);
+    font-family: 'JetBrains Mono', monospace;
+    cursor: pointer;
+    transition: transform 0.15s, box-shadow 0.15s;
+    white-space: nowrap;
+    overflow: hidden;
+  }
+  .bar:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 3px 10px rgba(26,20,16,0.18);
+    z-index: 5;
+  }
+  .bar.bread    { background: var(--bread-tint); border-left: 3px solid var(--bread); }
+  .bar.cake     { background: var(--cake-tint); border-left: 3px solid var(--cake); }
+  .bar.strata   { background: var(--strata-tint); border-left: 3px solid var(--strata); }
+  .bar.service  { background: var(--service-tint); border-left: 3px solid var(--service); }
+  .bar.passive { opacity: 0.45; }
+  .bar.passive::after {
+    content: " (resting)";
+    font-style: italic;
+    opacity: 0.7;
+  }
+
+  .now-line {
+    position: absolute;
+    top: 0; bottom: 0;
+    width: 2px;
+    background: var(--ink);
+    opacity: 0.4;
+    pointer-events: none;
+  }
+  .day-divider {
+    position: absolute;
+    top: -50px; bottom: 0;
+    width: 1px;
+    background: var(--ink);
+    opacity: 0.25;
+    pointer-events: none;
+  }
+
+  /* ---------------- DETAIL PANEL ---------------- */
+  .detail-panel {
+    background: var(--paper);
+    padding: 24px;
+    border-radius: 4px;
+    margin-top: 24px;
+    border-top: 4px solid var(--ink);
+    min-height: 120px;
+    color: var(--ink);
+  }
+  .detail-panel .detail-stream {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+  .detail-panel .detail-title {
+    font-family: 'Fraunces', serif;
+    font-size: 26px;
+    font-weight: 700;
+    margin-bottom: 4px;
+    color: var(--ink);
+  }
+  .detail-panel .detail-time {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    color: var(--muted);
+    margin-bottom: 14px;
+  }
+  .detail-panel .detail-body {
+    font-size: 14px;
+    color: var(--ink-soft);
+    line-height: 1.6;
+    max-width: 720px;
+  }
+  .detail-panel .detail-body strong { color: var(--ink); }
+  .detail-empty {
+    color: var(--muted);
+    font-style: italic;
+    font-family: 'Fraunces', serif;
+  }
+
+  /* ---------------- INGREDIENTS ---------------- */
+  .ingredients-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 24px;
+  }
+  .ing-group {
+    background: var(--paper);
+    padding: 24px;
+    border-radius: 4px;
+    border-top: 3px solid var(--ink);
+    color: var(--ink);
+  }
+  .ing-group h3 {
+    font-family: 'Fraunces', serif;
+    font-size: 22px;
+    font-weight: 700;
+    margin-bottom: 4px;
+    color: var(--ink);
+  }
+  .ing-group .ing-sub {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 16px;
+  }
+  .ing-list { list-style: none; }
+  .ing-list li {
+    display: flex;
+    align-items: flex-start;
+    padding: 9px 0;
+    border-bottom: 1px dashed var(--rule);
+    gap: 10px;
+    cursor: pointer;
+    user-select: none;
+  }
+  .ing-list li:last-child { border-bottom: none; }
+  .ing-list li .check {
+    width: 16px; height: 16px;
+    border: 1.5px solid var(--ink-soft);
+    border-radius: 2px;
+    flex-shrink: 0;
+    margin-top: 3px;
+    position: relative;
+    transition: all 0.15s;
+  }
+  .ing-list li.checked .check {
+    background: var(--ink);
+    border-color: var(--ink);
+  }
+  .ing-list li.checked .check::after {
+    content: "✓";
+    position: absolute;
+    top: -4px; left: 1px;
+    color: var(--paper);
+    font-size: 14px;
+    font-weight: bold;
+  }
+  .ing-list li.checked .ing-text {
+    text-decoration: line-through;
+    color: var(--muted);
+  }
+  .ing-list li .ing-text {
+    font-size: 14px;
+    line-height: 1.4;
+    color: var(--ink);
+  }
+  .ing-list li .ing-amt {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--ink);
+  }
+  .ing-list li .ing-note {
+    font-size: 11px;
+    color: var(--muted);
+    font-style: italic;
+    display: block;
+    margin-top: 2px;
+  }
+
+  /* ---------------- FOOTER ---------------- */
+  footer {
+    padding: 32px 48px;
+    text-align: center;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--on-dark-muted);
+  }
+
+  /* ---------------- THEME TOGGLE ---------------- */
+  .theme-toggle {
+    position: fixed;
+    top: 24px;
+    right: 24px;
+    z-index: 100;
+    background: var(--paper);
+    color: var(--ink);
+    border: 1.5px solid var(--ink);
+    border-radius: 999px;
+    padding: 8px 14px 8px 10px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    box-shadow: 0 4px 14px rgba(0,0,0,0.18);
+    transition: background-color 0.4s ease, color 0.4s ease, border-color 0.4s ease, transform 0.15s ease;
+  }
+  .theme-toggle:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 6px 18px rgba(0,0,0,0.22);
+  }
+  .theme-toggle:active { transform: translateY(0); }
+
+  .theme-toggle .toggle-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+  }
+  .theme-toggle .toggle-icon svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+
+  /* Show moon in light mode (because clicking switches TO dark) */
+  /* Show sun in dark mode (because clicking switches TO light) */
+  .theme-toggle .icon-moon { display: none; }
+  .theme-toggle .icon-sun  { display: block; }
+  :root[data-theme="light"] .theme-toggle .icon-moon { display: block; }
+  :root[data-theme="light"] .theme-toggle .icon-sun  { display: none; }
+
+  .theme-toggle .toggle-label::before {
+    content: "Light mode";
+  }
+  :root[data-theme="light"] .theme-toggle .toggle-label::before {
+    content: "Dark mode";
+  }
+
+  @media (max-width: 700px) {
+    header, section, footer { padding-left: 24px; padding-right: 24px; }
+    h1 { font-size: 44px; }
+    .meta-row { gap: 24px; }
+    .gantt-row { grid-template-columns: 130px 1fr; }
+    .gantt-header { grid-template-columns: 130px 1fr; }
+    .theme-toggle { top: 16px; right: 16px; padding: 6px 10px 6px 8px; }
+    .theme-toggle .toggle-label { display: none; }
+    header { padding-top: 80px; }
+  }
+</style>
+</head>
+<body>
+
+<button class="theme-toggle" id="theme-toggle" aria-label="Toggle color theme">
+  <span class="toggle-icon">
+    <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="12" cy="12" r="4"/>
+      <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/>
+    </svg>
+    <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+    </svg>
+  </span>
+  <span class="toggle-label"></span>
+</button>
+
+<header>
+  <div class="eyebrow">Project Plan · Saturday Brunch · 11:00 AM</div>
+  <h1>Brunch, <em>de-stressed.</em></h1>
+  <p class="deck">A three-day cooking sprint, organized so Saturday morning is just oven, plate, pour coffee.</p>
+  <div class="meta-row">
+    <div class="meta">
+      <div class="label">Guests</div>
+      <div class="value">4 (with leftovers)</div>
+    </div>
+    <div class="meta">
+      <div class="label">Workstreams</div>
+      <div class="value">4 parallel tracks</div>
+    </div>
+    <div class="meta">
+      <div class="label">Window</div>
+      <div class="value">Thu 7:30 PM → Sat 11:00 AM</div>
+    </div>
+    <div class="meta">
+      <div class="label">Critical Path</div>
+      <div class="value">Bread → Strata</div>
+    </div>
+  </div>
+</header>
+
+<!-- ============ WORKSTREAMS ============ -->
+<section>
+  <div class="section-head">
+    <div class="section-num">01 /</div>
+    <h2>Workstreams</h2>
+  </div>
+  <p style="max-width: 680px; margin-bottom: 28px; color: var(--ink-soft); font-family: 'Fraunces', serif; font-size: 17px; font-style: italic;">
+    Click any workstream to filter the timeline below. The bread feeds into the strata, so it's the critical path — start there.
+  </p>
+  <div class="workstreams" id="workstreams">
+    <div class="ws-card bread" data-stream="bread">
+      <div class="ws-label">Track 01 · Critical Path</div>
+      <div class="ws-name">Bread</div>
+      <div class="ws-count">5 tasks · spans 18 hrs</div>
+    </div>
+    <div class="ws-card strata" data-stream="strata">
+      <div class="ws-label">Track 02 · Make-ahead</div>
+      <div class="ws-name">Egg Strata</div>
+      <div class="ws-count">4 tasks · assembled Fri</div>
+    </div>
+    <div class="ws-card cake" data-stream="cake">
+      <div class="ws-label">Track 03 · Make-ahead</div>
+      <div class="ws-name">Coffee Cake</div>
+      <div class="ws-count">2 tasks · assembled Fri</div>
+    </div>
+    <div class="ws-card service" data-stream="service">
+      <div class="ws-label">Track 04 · Day-of</div>
+      <div class="ws-name">Service</div>
+      <div class="ws-count">4 tasks · Sat morning</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ GANTT ============ -->
+<section>
+  <div class="section-head">
+    <div class="section-num">02 /</div>
+    <h2>Timeline</h2>
+  </div>
+  <p style="max-width: 680px; margin-bottom: 24px; color: var(--ink-soft); font-family: 'Fraunces', serif; font-size: 17px; font-style: italic;">
+    Hover or tap any bar for the full instructions. Faded bars are passive time (resting, proofing, refrigerating) — no active work required.
+  </p>
+
+  <div class="gantt-wrapper">
+    <div class="gantt">
+
+      <div class="day-labels" style="grid-template-columns: 180px repeat(3, 1fr);">
+        <div></div>
+        <div class="day-label">Thursday <span class="date">EVENING</span></div>
+        <div class="day-label">Friday <span class="date">PREP DAY</span></div>
+        <div class="day-label">Saturday <span class="date">SERVICE</span></div>
+      </div>
+
+      <div class="hour-ticks" style="grid-template-columns: 180px repeat(24, 1fr);">
+        <div></div>
+        <!-- 24 ticks across 48hrs = every 2 hrs, starting Thu 6 PM -->
+        <div class="hour-tick">6p</div>
+        <div class="hour-tick">8p</div>
+        <div class="hour-tick">10p</div>
+        <div class="hour-tick">12a</div>
+        <div class="hour-tick">2a</div>
+        <div class="hour-tick">4a</div>
+        <div class="hour-tick">6a</div>
+        <div class="hour-tick">8a</div>
+        <div class="hour-tick">10a</div>
+        <div class="hour-tick">12p</div>
+        <div class="hour-tick">2p</div>
+        <div class="hour-tick">4p</div>
+        <div class="hour-tick">6p</div>
+        <div class="hour-tick">8p</div>
+        <div class="hour-tick">10p</div>
+        <div class="hour-tick">12a</div>
+        <div class="hour-tick">2a</div>
+        <div class="hour-tick">4a</div>
+        <div class="hour-tick">6a</div>
+        <div class="hour-tick">8a</div>
+        <div class="hour-tick">10a</div>
+        <div class="hour-tick">12p</div>
+        <div class="hour-tick">2p</div>
+        <div class="hour-tick">4p</div>
+      </div>
+
+      <!-- Rows are rendered by JS so we can compute bar positions cleanly -->
+      <div id="gantt-rows"></div>
+
+    </div>
+  </div>
+
+  <div class="detail-panel" id="detail-panel">
+    <div class="detail-empty">Hover or click any task above to see the full instructions here.</div>
+  </div>
+</section>
+
+<!-- ============ INGREDIENTS ============ -->
+<section>
+  <div class="section-head">
+    <div class="section-num">03 /</div>
+    <h2>Ingredient List</h2>
+  </div>
+  <p style="max-width: 680px; margin-bottom: 28px; color: var(--ink-soft); font-family: 'Fraunces', serif; font-size: 17px; font-style: italic;">
+    Tap any item to check it off your shopping run. Organized by store section.
+  </p>
+  <div class="ingredients-grid" id="ingredients"></div>
+</section>
+
+<footer>End of project plan · Built for Saturday, 11 AM</footer>
+
+<script>
+  // ============ THEME TOGGLE ============
+  // Default is dark; click toggles between dark and light.
+  // Persists to localStorage so the user's preference sticks across reloads.
+  (function() {
+    const root = document.documentElement;
+    const toggle = document.getElementById('theme-toggle');
+
+    // Restore saved preference (defaults to dark if nothing saved)
+    let saved = null;
+    try { saved = localStorage.getItem('brunch-theme'); } catch (e) { /* private mode */ }
+    if (saved === 'light') {
+      root.setAttribute('data-theme', 'light');
+    }
+
+    toggle.addEventListener('click', () => {
+      const isLight = root.getAttribute('data-theme') === 'light';
+      if (isLight) {
+        root.removeAttribute('data-theme');
+        try { localStorage.setItem('brunch-theme', 'dark'); } catch (e) {}
+      } else {
+        root.setAttribute('data-theme', 'light');
+        try { localStorage.setItem('brunch-theme', 'light'); } catch (e) {}
+      }
+    });
+  })();
+
+  // ============ TIMELINE DATA ============
+  // Time axis: Thu 6:00 PM = 0,  Sat 6:00 PM = 48 hours.
+  // Each bar has start (hours from Thu 6 PM) and duration (hours).
+  const TIMELINE_START = 0;     // Thu 6 PM
+  const TIMELINE_END   = 48;    // Sun 6 PM
+
+  const tasks = [
+    // ---- BREAD ----
+    { stream: 'bread', name: 'Mix dough', start: 1.5, duration: 0.25, label: 'Thu 7:30 PM',
+      detail: '<strong>Active time: 5 min.</strong> Combine 400g bread flour, 8g salt, and 2g instant yeast in a large bowl. In a separate cup, combine 280g warm water (~90°F) and ⅛ tsp white vinegar. Add wet to dry and stir with a stiff claw hand until shaggy. Cover the bowl tightly with an inverted bowl or cutting board. Walk away.' },
+    { stream: 'bread', name: 'Bulk rest', start: 1.75, duration: 13.75, label: 'Thu 7:45 PM → Fri 9:30 AM', passive: true,
+      detail: 'Dough rests <strong>12–18 hours at room temp</strong> (60–70°F). When ready, it will look very bubbly and wet on top. No action required during this window.' },
+    { stream: 'bread', name: 'Shape + proof', start: 15.5, duration: 2.25, label: 'Fri 9:30 AM',
+      detail: '<strong>Active time: 15 min, then 2 hr proof.</strong> Flour your work surface, tip the dough out, do four folds (stretch and fold each side into the center), flip it seam-down, and tuck into a smooth ball. Place in a flour-dusted, towel-lined bowl. Cover with a baking sheet. Proof ~2 hrs until doubled and doesn\'t spring back when poked.' },
+    { stream: 'bread', name: 'Preheat oven', start: 17, duration: 0.5, label: 'Fri 11:00 AM',
+      detail: 'Oven to <strong>500°F</strong>, rack on lower-middle position. Have your large metal heatproof bowl (~11–12") ready — no rubberized bottoms.' },
+    { stream: 'bread', name: 'Bake bread', start: 17.5, duration: 0.83, label: 'Fri 11:30 AM',
+      detail: '<strong>Active: 5 min. Passive: 45 min.</strong> Invert dough onto baking sheet, peel off towel. Splash water inside the metal bowl, invert over dough on the sheet. Drop oven to <strong>450°F</strong>. Bake 25 min covered, then remove bowl and bake 15–25 min more until dark golden. Cool completely on a rack — <strong>do not cut</strong>.' },
+
+    // ---- COFFEE CAKE ----
+    { stream: 'cake', name: 'Assemble cake', start: 22, duration: 0.25, label: 'Fri 4:00 PM',
+      detail: '<strong>Active time: 15 min.</strong> Grease and flour a 9x13 pan. In a stand mixer: 2 cups flour, 1 cup sugar, 1 cup buttermilk, ⅔ cup softened butter, ½ cup brown sugar, 2 eggs, 2 Tbsp dry milk powder, 1 Tbsp cinnamon, 1 tsp baking soda, 1 tsp baking powder, ½ tsp salt. Mix at low speed for ~4 min. Spread in pan. Mix topping (½ cup brown sugar, ½ cup chopped walnuts, ½ tsp nutmeg) and sprinkle on top. <strong>Cover and refrigerate overnight.</strong> Hold the melted butter drizzle for tomorrow.' },
+    { stream: 'cake', name: 'Cold rest', start: 22.25, duration: 17.75, label: 'Fri 4:15 PM → Sat 10:00 AM', passive: true,
+      detail: 'Coffee cake sits covered in the fridge overnight. No action required.' },
+
+    // ---- STRATA ----
+    { stream: 'strata', name: 'Toast bread cubes', start: 23, duration: 0.4, label: 'Fri 5:00 PM',
+      detail: '<strong>Active: 5 min. Total: 15 min.</strong> Cube 6 cups of your cooled homemade bread. Oven to <strong>325°F</strong>. Spread cubes on a sheet pan and toast until lightly golden on both sides, ~10 min. Let cool.' },
+    { stream: 'strata', name: 'Caramelize onions', start: 23.5, duration: 0.5, label: 'Fri 5:30 PM',
+      detail: '<strong>Active: ~25 min (mostly stirring).</strong> Heat 2 Tbsp butter + 1 Tbsp canola oil in a large sauté pan over medium. Add 2 sliced Spanish onions, toss to coat, then add 1 tsp sugar, salt, and pepper. Cook ~20 min, stirring occasionally, until golden brown and caramelized. Cool slightly.' },
+    { stream: 'strata', name: 'Assemble strata', start: 24, duration: 0.25, label: 'Fri 6:00 PM',
+      detail: '<strong>Active time: 15 min.</strong> Thaw and squeeze dry 10 oz frozen spinach. In a big bowl combine toasted bread, caramelized onions, and spinach. In another bowl whisk 10 eggs, 3 cups whole milk, 1 cup heavy cream, 1½ cups Gruyere (reserve ½ cup for top), 2 tsp Dijon, 1 tsp salt, ½ tsp pepper, 1 Tbsp thyme, ⅛ tsp nutmeg. Butter a 9x13 dish, add bread mix, pour egg mix over, press down to submerge everything. <strong>Cover and refrigerate overnight.</strong>' },
+    { stream: 'strata', name: 'Cold rest', start: 24.25, duration: 15.25, label: 'Fri 6:15 PM → Sat 9:30 AM', passive: true,
+      detail: 'Strata sits covered in the fridge overnight — this actually improves it. The bread soaks up the custard.' },
+
+    // ---- SERVICE ----
+    { stream: 'service', name: 'Pull from fridge', start: 39.5, duration: 0.5, label: 'Sat 9:30 AM',
+      detail: 'Take the strata and coffee cake out of the fridge to take the chill off. Preheat oven to <strong>350°F</strong>.' },
+    { stream: 'service', name: 'Drizzle butter on cake', start: 39.83, duration: 0.17, label: 'Sat 9:50 AM',
+      detail: 'Melt ¼ cup butter and drizzle evenly over the coffee cake topping.' },
+    { stream: 'service', name: 'Bake both', start: 40, duration: 1, label: 'Sat 10:00 AM',
+      detail: '<strong>Coffee cake: 30 min. Strata: 50–60 min.</strong> Both at 350°F, in together. At the 30-min mark pull the coffee cake (it needs to cool 15 min before serving). At the ~50-min mark sprinkle the reserved ½ cup Gruyere on the strata.' },
+    { stream: 'service', name: 'Prep fruit', start: 40.5, duration: 0.4, label: 'Sat 10:30 AM',
+      detail: 'Cube the watermelon, rinse the berries, combine in a bowl or platter. Salt the watermelon lightly if you like that move — it sharpens the flavor.' },
+    { stream: 'service', name: 'Serve', start: 41, duration: 0.25, label: 'Sat 11:00 AM',
+      detail: 'Rest the strata 5 min before cutting. Coffee cake is warm. Fruit is bright. Pour coffee. Done.' },
+  ];
+
+  // ============ RENDER GANTT ============
+  const ganttRows = document.getElementById('gantt-rows');
+  const streamColors = { bread: 'Bread', cake: 'Coffee Cake', strata: 'Strata', service: 'Service' };
+
+  function timeToPercent(hours) {
+    return ((hours - TIMELINE_START) / (TIMELINE_END - TIMELINE_START)) * 100;
+  }
+
+  tasks.forEach((task, i) => {
+    const row = document.createElement('div');
+    row.className = 'gantt-row';
+    row.dataset.stream = task.stream;
+
+    const label = document.createElement('div');
+    label.className = 'task-label';
+    label.innerHTML = `<span class="stream-dot" style="background: var(--${task.stream})"></span>${task.name}`;
+    row.appendChild(label);
+
+    const track = document.createElement('div');
+    track.className = 'bar-track';
+
+    const bar = document.createElement('div');
+    bar.className = `bar ${task.stream}${task.passive ? ' passive' : ''}`;
+    bar.style.left = timeToPercent(task.start) + '%';
+    bar.style.width = (task.duration / (TIMELINE_END - TIMELINE_START) * 100) + '%';
+    bar.textContent = task.label;
+    bar.dataset.idx = i;
+
+    bar.addEventListener('mouseenter', () => showDetail(i));
+    bar.addEventListener('click', () => showDetail(i));
+
+    track.appendChild(bar);
+
+    // Add day dividers on first row
+    if (i === 0) {
+      // Friday→Saturday: Fri midnight = 6 hours from start
+      // Saturday→Sunday: Sat midnight = 30 hours from start
+      [6, 30].forEach(h => {
+        const div = document.createElement('div');
+        div.className = 'day-divider';
+        div.style.left = timeToPercent(h) + '%';
+        track.appendChild(div);
+      });
+    }
+
+    row.appendChild(track);
+    ganttRows.appendChild(row);
+  });
+
+  // ============ DETAIL PANEL ============
+  const detailPanel = document.getElementById('detail-panel');
+  function showDetail(idx) {
+    const t = tasks[idx];
+    detailPanel.innerHTML = `
+      <div class="detail-stream" style="color: var(--${t.stream})">${streamColors[t.stream]}</div>
+      <div class="detail-title">${t.name}</div>
+      <div class="detail-time">${t.label}${t.passive ? ' · passive / hands-off' : ''}</div>
+      <div class="detail-body">${t.detail}</div>
+    `;
+  }
+
+  // ============ WORKSTREAM FILTER ============
+  const wsCards = document.querySelectorAll('.ws-card');
+  let activeStream = null;
+  wsCards.forEach(card => {
+    card.addEventListener('click', () => {
+      const stream = card.dataset.stream;
+      if (activeStream === stream) {
+        activeStream = null;
+        wsCards.forEach(c => c.classList.remove('active'));
+        document.querySelectorAll('.gantt-row').forEach(r => r.classList.remove('dimmed'));
+      } else {
+        activeStream = stream;
+        wsCards.forEach(c => c.classList.toggle('active', c.dataset.stream === stream));
+        document.querySelectorAll('.gantt-row').forEach(r => {
+          r.classList.toggle('dimmed', r.dataset.stream !== stream);
+        });
+      }
+    });
+  });
+
+  // ============ INGREDIENTS ============
+  const ingredients = [
+    {
+      group: 'Produce',
+      sub: 'Section 01',
+      items: [
+        { amt: '2', text: 'Large Spanish onions', note: 'strata' },
+        { amt: '1 Tbsp', text: 'Fresh thyme, finely chopped', note: 'strata' },
+        { amt: '1 small', text: 'Watermelon', note: 'fruit' },
+        { amt: '1 lb', text: 'Strawberries', note: 'fruit' },
+        { amt: '1 pint', text: 'Blueberries', note: 'fruit' },
+      ]
+    },
+    {
+      group: 'Dairy + Eggs',
+      sub: 'Section 02',
+      items: [
+        { amt: '12', text: 'Large eggs', note: '10 strata + 2 coffee cake — buy 18 for safety' },
+        { amt: '3 cups', text: 'Whole milk', note: 'strata' },
+        { amt: '1 cup', text: 'Heavy cream', note: 'strata' },
+        { amt: '1 cup', text: 'Buttermilk', note: 'coffee cake — smallest carton' },
+        { amt: '2½ sticks', text: 'Unsalted butter', note: '~1¼ cups across all three recipes' },
+        { amt: '8 oz', text: 'Gruyere cheese, block', note: 'grate yourself — 2 cups grated' },
+      ]
+    },
+    {
+      group: 'Pantry — Bread',
+      sub: 'Section 03A',
+      items: [
+        { amt: '400g', text: 'Bread flour', note: 'King Arthur recommended' },
+        { amt: '½ tsp', text: 'Instant or rapid-rise yeast', note: 'one packet' },
+        { amt: '1½ tsp', text: 'Table salt', note: '' },
+        { amt: '⅛ tsp', text: 'White vinegar or lemon juice', note: '' },
+        { amt: '—', text: 'Rice flour for dusting', note: 'optional, bread flour works' },
+      ]
+    },
+    {
+      group: 'Pantry — Coffee Cake',
+      sub: 'Section 03B',
+      items: [
+        { amt: '2 cups', text: 'All-purpose flour', note: '' },
+        { amt: '1 cup', text: 'Granulated sugar', note: '' },
+        { amt: '1 cup', text: 'Brown sugar', note: '½ cake + ½ topping' },
+        { amt: '2 Tbsp', text: 'Dry milk powder', note: 'easy to forget' },
+        { amt: '½ cup', text: 'Walnuts or pecans, chopped', note: 'topping' },
+        { amt: '1 Tbsp', text: 'Ground cinnamon', note: '' },
+        { amt: '⅝ tsp', text: 'Ground nutmeg', note: '½ tsp cake + ⅛ tsp strata' },
+        { amt: '1 tsp ea', text: 'Baking soda + baking powder', note: '' },
+        { amt: '½ tsp', text: 'Salt', note: '' },
+      ]
+    },
+    {
+      group: 'Pantry — Strata',
+      sub: 'Section 03C',
+      items: [
+        { amt: '1 Tbsp', text: 'Canola oil', note: '' },
+        { amt: '2 tsp', text: 'Dijon mustard', note: '' },
+        { amt: '1 tsp', text: 'Sugar', note: 'for caramelizing onions' },
+        { amt: '1 (10 oz)', text: 'Box frozen chopped spinach', note: '' },
+        { amt: 'to taste', text: 'Kosher salt + black pepper', note: '' },
+      ]
+    },
+    {
+      group: 'Equipment Heads-up',
+      sub: 'Not edible',
+      items: [
+        { amt: '1', text: 'Gram scale', note: 'strongly recommended for the bread' },
+        { amt: '2', text: 'Metal/glass bowls', note: '~11–12" and ~8–9" — no rubberized bottoms' },
+        { amt: '1', text: 'Clean cotton dish towel', note: 'for proofing' },
+        { amt: '2', text: '9x13 baking pans', note: 'strata + coffee cake bake simultaneously' },
+        { amt: '1', text: 'Electric mixer', note: 'coffee cake batter' },
+      ]
+    },
+  ];
+
+  const ingContainer = document.getElementById('ingredients');
+  ingredients.forEach(group => {
+    const div = document.createElement('div');
+    div.className = 'ing-group';
+    div.innerHTML = `
+      <div class="ing-sub">${group.sub}</div>
+      <h3>${group.group}</h3>
+      <ul class="ing-list">
+        ${group.items.map(item => `
+          <li>
+            <div class="check"></div>
+            <div class="ing-text">
+              <span class="ing-amt">${item.amt}</span> · ${item.text}
+              ${item.note ? `<span class="ing-note">${item.note}</span>` : ''}
+            </div>
+          </li>
+        `).join('')}
+      </ul>
+    `;
+    ingContainer.appendChild(div);
+  });
+
+  // Toggle check on click
+  document.querySelectorAll('.ing-list li').forEach(li => {
+    li.addEventListener('click', () => li.classList.toggle('checked'));
+  });
+</script>
+</body>
+</html>
